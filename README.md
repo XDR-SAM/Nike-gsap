@@ -308,12 +308,13 @@ Visit us at [makezaa.com](https://makezaa.com) to explore our portfolio and serv
 ### Built with 💛 by Sami  
 **MAKEZAA UI/UX Department**
 
-[Website](https://makezaa.com) • [LinkedIn]() • [Twitter]()
+[Website](https://makezaa.com) • [LinkedIn](https://www.linkedin.com/company/makezaa) • [Facebook](https://www.facebook.com/makezaa.inc)
 
 ---
 
 <p align="center">
   <sub>If you appreciate this work, consider starring ⭐ the repository!</sub>
 </p>
+
 
 </div>
