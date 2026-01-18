@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nike Air Max - MAKEZAA UIUX</title>
+    <link rel="icon" type="image/x-icon" href="nike.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.0.45/dist/lenis.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { brandBlack: '#000000', brandGray: '#757575', makezaaGold: '#D4AF37' },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'display': ['Oswald', 'sans-serif'],
+                        'sidebar': ['Anton', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #000;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Lenis Recommended CSS */
+        html.lenis,
+        html.lenis body {
+            height: auto;
+        }
+
+        .lenis.lenis-smooth {
+            scroll-behavior: auto !important;
+        }
+
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overscroll-behavior: contain;
+        }
+
+        .lenis.lenis-stopped {
+            overflow: hidden;
+        }
+
+        .lenis.lenis-scrolling iframe {
+            pointer-events: none;
+        }
+
+        .vertical-text {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            letter-spacing: 0.6em;
+        }
+
+        .hero-title {
+            font-size: clamp(3.5rem, 12vw, 8.5rem);
+            line-height: 0.85;
+            letter-spacing: -0.03em;
+        }
+
+        /* Smooth Sections */
+        section {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Custom UI Elements */
+        #product-detail,
+        #cart-panel,
+        #thank-you-screen {
+            position: fixed;
+            inset: 0;
+            background: white;
+            color: black;
+            z-index: 100;
+            display: none;
+            clip-path: circle(0% at 50% 50%);
+        }
+
+        #thank-you-screen {
+            background: #000;
+            color: white;
+        }
+
+        /* Navigation underline */
+        .nav-link {
+            position: relative;
+            padding-bottom: 4px;
+            cursor: pointer;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: white;
+            transition: 0.3s;
+        }
+
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Hide scrollbar but keep scroll functionality */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="flex flex-col md:flex-row">
+
+    <aside
+        class="bg-white text-black w-full h-[70px] md:w-[100px] md:h-screen flex md:flex-col justify-between items-center py-4 md:py-10 px-6 md:px-0 fixed top-0 left-0 z-[60]">
+        <img src="nike.png" alt="Nike" class="w-10 md:w-14 object-contain cursor-pointer" onclick="scrollToSection(0)">
+
+        <div class="hidden md:flex flex-col items-center space-y-10">
+            <h2 class="vertical-text text-gray-400 font-sidebar text-[10px] uppercase">Style Takes Over.</h2>
+            <div class="w-[1px] h-16 bg-black opacity-20"></div>
+        </div>
+
+        <button class="p-2 hover:scale-110 transition-transform" onclick="toggleCart()">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                stroke="currentColor" class="w-6 h-6">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
+            </svg>
+        </button>
+    </aside>
+
+    <nav class="fixed top-0 left-0 md:left-[100px] right-0 py-8 z-40 hidden md:flex justify-center pointer-events-none">
+        <ul
+            class="flex space-x-12 text-brandGray text-[11px] font-bold tracking-[0.3em] uppercase pointer-events-auto bg-black/50 backdrop-blur-md px-10 py-4 rounded-full border border-white/10">
+            <li onclick="scrollToSection(0)" class="nav-link active">Home</li>
+            <li onclick="scrollToSection(1)" class="nav-link">Collection</li>
+            <li onclick="scrollToSection(2)" class="nav-link">Contact</li>
+            <li onclick="scrollToSection(3)" class="nav-link">MAKEZAA</li>
+        </ul>
+    </nav>
+
+    <main class="flex-1 md:ml-[100px] mt-[70px] md:mt-0">
+
+        <section id="home" class="px-6 md:px-20 flex items-center justify-center">
+            <div class="flex flex-col lg:flex-row items-center justify-center lg:gap-4 max-w-6xl w-full">
+                <div
+                    class="order-2 lg:order-1 text-center lg:text-left flex flex-col items-center lg:items-start lg:max-w-md">
+                    <h1 class="hero-title font-display font-bold uppercase mb-4">AIR MAX</h1>
+                    <h3 class="text-xl md:text-2xl font-display tracking-[0.3em] text-white/80 mb-6 uppercase">Nike Air
+                        Max 90</h3>
+                    <div class="text-2xl font-display mb-8">$ 99.99</div>
+                    <p class="text-brandGray text-xs md:text-sm leading-relaxed max-w-sm mb-10">Iconic design meets
+                        modern comfort. Engineered by MAKEZAA for the ultimate visual experience.</p>
+                    <button onclick="addToCartAnim('Nike Air Max 90', '99.99', 'shoe.png')"
+                        class="bg-white text-black px-12 py-4 font-bold text-[10px] uppercase tracking-widest hover:bg-gray-200 transition-all">Add
+                        to Cart</button>
+                </div>
+                <div class="flex justify-center relative order-1 lg:order-2 lg:scale-110">
+                    <div class="absolute w-80 h-80 bg-zinc-800 rounded-full blur-[100px] opacity-30"></div>
+                    <img id="hero-shoe" src="shoe.png"
+                        class="w-full max-w-lg lg:max-w-xl z-20 transform -rotate-12 drop-shadow-2xl">
+                </div>
+            </div>
+        </section>
+
+        <section id="collection" class="px-6 md:px-20 py-20">
+            <h2 class="text-4xl font-display font-bold uppercase mb-12 tracking-widest text-center">The Series</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                <script>
+                    for (let i = 1; i <= 6; i++) {
+                        document.write(`
+                            <div onclick="openDetail('${i}')" class="group bg-zinc-900/40 p-6 rounded-lg hover:bg-zinc-800 transition-all cursor-pointer card-item">
+                                <img src="collection/${i}.png" class="w-full h-40 object-contain transform group-hover:scale-110 transition-transform">
+                                <div class="mt-6 flex justify-between items-center">
+                                    <h4 class="font-display font-bold text-sm uppercase">AM-0${i}</h4>
+                                    <span class="text-xs text-brandGray">$129</span>
+                                </div>
+                            </div>
+                        `);
+                    }
+                </script>
+            </div>
+        </section>
+
+        <section id="contact" class="px-6 md:px-20 py-20">
+            <div class="max-w-4xl mx-auto bg-zinc-900/20 p-10 border border-white/5 rounded-2xl">
+                <h2 class="text-3xl font-display font-bold uppercase mb-10">Get in Touch</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <input type="text" placeholder="NAME"
+                        class="bg-transparent border-b border-zinc-700 py-4 focus:border-white outline-none text-xs">
+                    <input type="email" placeholder="EMAIL"
+                        class="bg-transparent border-b border-zinc-700 py-4 focus:border-white outline-none text-xs">
+                    <textarea placeholder="MESSAGE"
+                        class="md:col-span-2 bg-transparent border-b border-zinc-700 py-4 focus:border-white outline-none text-xs h-24"></textarea>
+                </div>
+                <button
+                    class="mt-10 bg-white text-black px-10 py-4 font-bold text-[10px] uppercase tracking-widest">Send
+                    Message</button>
+            </div>
+        </section>
+
+        <section id="makezaa" class="px-6 md:px-20 text-center">
+            <h4 class="text-makezaaGold font-sidebar tracking-[0.5em] text-[10px] mb-4">PREMIUM EXPERIENCE</h4>
+            <h2 class="text-6xl md:text-8xl font-display font-bold uppercase mb-6">MAKEZAA</h2>
+            <p class="text-brandGray text-sm max-w-xl mx-auto mb-10 leading-loose">This interface was crafted by the
+                MAKEZAA UIUX Department. We focus on high-fidelity interactions and seamless digital storytelling.</p>
+            <a href="https://makezaa.com" target="_blank"
+                class="inline-block border border-white/20 px-12 py-4 text-[10px] tracking-[0.5em] hover:bg-white hover:text-black transition-all">VISIT
+                MAKEZAA.COM</a>
+        </section>
+
+    </main>
+
+    <div id="product-detail" class="flex items-center justify-center p-6 md:p-20">
+        <button onclick="closeOverlay('#product-detail')"
+            class="absolute top-10 right-10 text-3xl font-light">&times;</button>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-6xl w-full">
+            <img id="detail-img" src="" class="w-full max-w-md mx-auto object-contain">
+            <div>
+                <h2 id="detail-title" class="text-5xl md:text-7xl font-display font-bold uppercase mb-4"></h2>
+                <p class="text-gray-500 text-sm mb-10 max-w-md">Precision engineered materials. A masterpiece of UI/UX
+                    design and comfort.</p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button id="detail-add-btn"
+                        class="bg-black text-white px-8 py-4 font-bold text-[10px] uppercase tracking-widest">Add to
+                        Cart</button>
+                    <button onclick="triggerPurchase()"
+                        class="border border-black px-8 py-4 font-bold text-[10px] uppercase tracking-widest hover:bg-black hover:text-white transition-all">Buy
+                        Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="cart-panel" class="flex flex-col p-10 md:p-20">
+        <button onclick="closeOverlay('#cart-panel')"
+            class="absolute top-10 right-10 text-3xl font-light">&times;</button>
+        <h2 class="text-4xl font-display font-bold uppercase mb-10 border-b border-gray-100 pb-4">Your Cart</h2>
+        <div id="cart-items" class="flex-1 space-y-6 overflow-y-auto">
+        </div>
+        <div class="mt-10 pt-10 border-t border-gray-100">
+            <div class="flex justify-between mb-8">
+                <span class="font-bold text-xl uppercase">Total</span>
+                <span id="cart-total" class="font-bold text-xl">$0.00</span>
+            </div>
+            <button onclick="triggerPurchase()"
+                class="w-full bg-black text-white py-6 font-bold uppercase tracking-[0.3em]">Proceed to
+                Checkout</button>
+        </div>
+    </div>
+
+    <div id="thank-you-screen" class="flex flex-col items-center justify-center text-center p-10">
+        <div id="thank-you-content">
+            <h1 class="text-6xl md:text-9xl font-display font-bold uppercase mb-6 italic">THANKS.</h1>
+            <p class="text-makezaaGold tracking-[0.4em] uppercase text-sm mb-12">Your purchase was successful</p>
+            <button onclick="location.reload()"
+                class="border border-white/20 px-10 py-4 text-[10px] tracking-widest uppercase hover:bg-white hover:text-black transition-all">Return
+                Home</button>
+        </div>
+    </div>
+
+    <script>
+        // 0. LENIS SMOOTH SCROLL
+        const lenis = new Lenis();
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // 1. SCROLL FEATURE
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = "";
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(li => {
+                li.classList.remove('active');
+                if (li.innerText.toLowerCase() === current) {
+                    li.classList.add('active');
+                }
+            });
+        });
+
+        function scrollToSection(idx) {
+            gsap.to(window, { duration: 1, scrollTo: sections[idx].offsetTop, ease: "power4.inOut" });
+        }
+
+        // 2. CART LOGIC
+        let cart = [];
+        function addToCartAnim(name, price, img) {
+            cart.push({ name, price, img });
+            updateCartUI();
+
+            // Visual feedback on button
+            gsap.to(event.target, { scale: 0.9, duration: 0.1, yoyo: true, repeat: 1 });
+
+            // Transition to Cart Section
+            openOverlay('#cart-panel');
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items');
+            container.innerHTML = cart.map(item => `
+                <div class="flex items-center justify-between border-b pb-4 border-gray-50">
+                    <img src="${item.img}" class="w-20 h-20 object-contain">
+                    <div class="flex-1 px-6">
+                        <h4 class="font-bold uppercase text-sm">${item.name}</h4>
+                        <p class="text-gray-400 text-xs">$${item.price}</p>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('cart-total').innerText = `$${(cart.length * 99.99).toFixed(2)}`;
+        }
+
+        // 3. OVERLAY ANIMATIONS
+        function openOverlay(id) {
+            const el = document.querySelector(id);
+            el.style.display = 'flex';
+            gsap.to(el, { clipPath: 'circle(150% at 50% 50%)', duration: 1.2, ease: "expo.inOut" });
+        }
+
+        function closeOverlay(id) {
+            gsap.to(id, {
+                clipPath: 'circle(0% at 50% 50%)', duration: 0.8, ease: "expo.inOut", onComplete: () => {
+                    document.querySelector(id).style.display = 'none';
+                }
+            });
+        }
+
+        function openDetail(id) {
+            const img = `collection/${id}.png`;
+            const title = `Air Max Edition 0${id}`;
+            document.getElementById('detail-img').src = img;
+            document.getElementById('detail-title').innerText = title;
+
+            // Update the add to cart button in detail view
+            document.getElementById('detail-add-btn').onclick = () => addToCartAnim(title, '129.00', img);
+
+            openOverlay('#product-detail');
+        }
+
+        // 4. THE MODERN PURCHASE TRANSITION
+        function triggerPurchase() {
+            const ty = document.getElementById('thank-you-screen');
+            ty.style.display = 'flex';
+
+            gsap.timeline()
+                .to(ty, { clipPath: 'circle(150% at 50% 50%)', duration: 1.5, ease: "power4.inOut" })
+                .from("#thank-you-content > *", { y: 100, opacity: 0, stagger: 0.2, duration: 1, ease: "power4.out" }, "-=0.5");
+        }
+
+        function toggleCart() {
+            openOverlay('#cart-panel');
+        }
+
+        // 5. HERO ANIMATION
+        window.onload = () => {
+            gsap.from("#hero-shoe", { x: 200, opacity: 0, rotate: 0, duration: 2, ease: "power4.out" });
+            gsap.to("#hero-shoe", { y: -20, duration: 2, yoyo: true, repeat: -1, ease: "sine.inOut" });
+        };
+    </script>
+</body>
+
+</html>
